@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLCK Gallery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c0c0f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #25252c;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+header small {
+    color: #888;
+}
+
+.hero {
+    padding: 65px 8% 35px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #999;
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+.search {
+    margin-top: 25px;
+    width: 100%;
+    max-width: 420px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    background: #18181d;
+    color: white;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #a78bfa;
+}
+
+.categories {
+    padding: 15px 8%;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.categories button {
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: 1px solid #333;
+    background: #18181d;
+    color: white;
+    cursor: pointer;
+}
+
+.categories button.active {
+    background: #a78bfa;
+    color: #111;
+    border-color: #a78bfa;
+}
+
+.gallery {
+    padding: 25px 8% 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #17171c;
+    border: 1px solid #292930;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    background: #222;
+}
+
+.card-content {
+    padding: 17px;
+}
+
+.tag {
+    display: inline-block;
+    color: #c4b5fd;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.download {
+    display: block;
+    text-align: center;
+    background: #a78bfa;
+    color: #111;
+    text-decoration: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.download:hover {
+    background: #c4b5fd;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #292930;
+    color: #777;
+    font-size: 13px;
+}
+
+/* DETAIL */
+
+#detail {
+    display: none;
+    padding: 30px 8% 60px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.back {
+    background: #18181d;
+    color: white;
+    border: 1px solid #333;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.back:hover {
+    border-color: #a78bfa;
+}
+
+#detail h1 {
+    margin-bottom: 10px;
+}
+
+#detailCategory {
+    color: #a78bfa;
+    font-size: 12px;
+}
+
+#detailDescription {
+    color: #bbb;
+    line-height: 1.8;
+    white-space: pre-line;
+    margin: 20px 0 25px;
+    font-size: 14px;
+}
+
+.main-image {
+    width: 100%;
+    max-height: 750px;
+    object-fit: contain;
+    background: #17171c;
+    border-radius: 12px;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    margin: 15px 0 25px;
+}
+
+.thumbnails img {
+    width: 75px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.thumbnails img.active {
+    border-color: #a78bfa;
+}
+
+.detail-download {
+    display: block;
+    text-align: center;
+    background: #a78bfa;
+    color: #111;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.detail-download:hover {
+    background: #c4b5fd;
+}
+
+.empty {
+    display: none;
+    padding: 40px 8%;
+    color: #888;
+    text-align: center;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 20px 6%;
+    }
+
+    .hero {
+        padding: 45px 6% 25px;
+    }
+
+    .categories {
+        padding: 15px 6%;
+    }
+
+    .gallery {
+        padding: 20px 6% 45px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card-content {
+        padding: 12px;
+    }
+
+    .card h3 {
+        font-size: 15px;
+    }
+
+    .card p {
+        font-size: 12px;
+    }
+
+    #detail {
+        padding: 25px 6% 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KLCK<span>.</span>Gallery</div>
+    <small>Preset Collection</small>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="hero">
+    <h1>Customize Your <span>Lockscreen.</span></h1>
+
+    <p>
+        Discover beautiful KLCK presets.
+        Choose your favorite design and customize your device.
+    </p>
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Search presets..."
+    >
+</section>
+
+<!-- CATEGORY -->
+
+<div class="categories" id="categories">
+    <button class="active" onclick="filterCategory('All',this)">All</button>
+    <button onclick="filterCategory('clasic',this)">clasic</button>
+    <button onclick="filterCategory('Dark',this)">Dark</button>
+    <button onclick="filterCategory('Liquid Glass',this)">Liquid Glass</button>
+</div>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery"></section>
+
+<div class="empty" id="empty">
+    Preset tidak ditemukan.
+</div>
+
+<!-- DETAIL -->
+
+<section id="detail">
+
+    <button class="back" onclick="backToGallery()">
+        ← Back to Gallery
+    </button>
+
+    <h1 id="detailName"></h1>
+
+    <span id="detailCategory"></span>
+
+    <p id="detailDescription"></p>
+
+    <img id="mainImage" class="main-image" alt="Preset Preview">
+
+    <div class="thumbnails" id="thumbnails"></div>
+
+    <a
+        id="detailDownload"
+        class="detail-download"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Download Preset
+    </a>
+
+</section>
+
+<footer>
+    © 2026 KLCK Gallery. Made with creativity.
+</footer>
+
+<script>
+
+/* =================================
+   PRESET DATABASE
+================================= */
+
+const presetDetails = [
+  {
+    name: "hyperos v2",
+    category: "clasic",
+
+    description: `Feature :
+    • depth wallpaper
+    • aod
+    • shortcut
+    • fingerprint
+    • change color
+    
+    Gesture :
+    • swipe up or hold fingerprint for unlock screem
+    • tap clock for aod
+    
+    Thanks for your support!`,
+
+    cover : "hos.png",
+
+    image :[
+      "hos.png",
+      "hos1.png",
+      "hos2.png"
+    ],
+
+    download : "https://sfl.gl/hCIQhT"
+  
+    
+  },
+
+{
+    name: "hyperos v1",
+    category: "clasic",
+
+    description: `Feature :
+• Clean Design
+• Minimal Clock
+• Simple Layout
+• Aod
+• fingerprint (only)
+• shortcut camera 
+• vertikal clock
+• horizontal clock 
+
+
+Thanks for your support!`,
+
+    cover: "Hos.png",
+
+    images: [
+        "Hos.png",
+        "Hos1.png",
+        "Hos2.png",
+        "Hos3.png"
+    ],
+
+    download: "https://sfl.gl/f5bv"
+},
+
+{
+    name: "Coloros 16",
+    category: "Liquid Glass",
+
+    description: `Feature:
+• AOD
+• Media Player
+• Notification
+• Shortcut
+• Depth Wallpaper
+• Fingerprint in Display
+• Liquid Glass Style
+
+Gesture:
+• Swipe down to change mode between Media Player and Notification
+• Touch clock for Always On Display
+• Hold fingerprint for unlock screen
+
+Thanks for your support!`,
+
+    cover: "Coloros.png",
+
+    images: [
+        "Coloros.png",
+        "Coloros1.png",
+        "Coloros3.png",
+        "Coloros2.png"
+    ],
+
+    download: "https://sfl.gl/r76UDWV"
+},
+
+{
+    name: "IOS 26",
+    category: "Liquid Glass",
+
+    description: `Feature:
+• iOS 26 Inspired Design
+• Liquid Glass Style
+• Modern Lockscreen
+• aod
+• media player 
+• notification 
+• shortcut 
+• depth wallpaper 
+• liquid glass style 
+
+ Gesture
+• touch Spotify logo for media player mode
+• touch clock for always on display 
+• swipe up for unlock screen 
+
+Thanks for your support!`,
+
+    cover: "Ios.png",
+
+    images: [
+        "Ios.png",
+        "Ios1.png",
+        "Ios2.png",
+        "Ios3.png"
+    ],
+
+    download: "https://sfl.gl/6803Isa"
+}
+  
+
+];
+
+
+/* =================================
+   GENERATE GALLERY
+================================= */
+
+const gallery = document.getElementById("gallery");
+
+function renderGallery() {
+
+    gallery.innerHTML = "";
+
+    presetDetails.forEach((preset, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+        card.dataset.category = preset.category;
+
+        card.innerHTML = `
+            <img src="${preset.cover}" alt="${preset.name}">
+
+            <div class="card-content">
+
+                <span class="tag">
+                    ${preset.category.toUpperCase()}
+                </span>
+
+                <h3>${preset.name}</h3>
+
+                <p>Explore this beautiful KLCK preset.</p>
+
+                <a
+                    class="download"
+                    href="${preset.download}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Download Preset
+                </a>
+
+            </div>
+        `;
+
+        card.addEventListener("click", function(e) {
+
+            if (e.target.closest(".download")) return;
+
+            openDetail(index);
+
+        });
+
+        gallery.appendChild(card);
+
+    });
+
+}
+
+renderGallery();
+
+
+/* =================================
+   OPEN DETAIL
+================================= */
+
+function openDetail(index) {
+
+    const preset = presetDetails[index];
+
+    document.getElementById("hero").style.display = "none";
+    document.getElementById("categories").style.display = "none";
+    document.getElementById("gallery").style.display = "none";
+    document.getElementById("empty").style.display = "none";
+    document.getElementById("detail").style.display = "block";
+
+    document.getElementById("detailName").textContent = preset.name;
+
+    document.getElementById("detailCategory").textContent =
+        preset.category.toUpperCase();
+
+    document.getElementById("detailDescription").textContent =
+        preset.description;
+
+    document.getElementById("detailDownload").href =
+        preset.download;
+
+    const mainImage = document.getElementById("mainImage");
+    const thumbnails = document.getElementById("thumbnails");
+
+    mainImage.src = preset.images[0];
+    thumbnails.innerHTML = "";
+
+    preset.images.forEach((image, i) => {
+
+        const img = document.createElement("img");
+
+        img.src = image;
+        img.alt = preset.name + " preview " + (i + 1);
+
+        if (i === 0) img.classList.add("active");
+
+        img.onclick = function() {
+
+            mainImage.src = image;
+
+            document.querySelectorAll(".thumbnails img")
+                .forEach(item => item.classList.remove("active"));
+
+            img.classList.add("active");
+
+        };
+
+        thumbnails.appendChild(img);
+
+    });
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* =================================
+   BACK TO GALLERY
+================================= */
+
+function backToGallery() {
+
+    document.getElementById("detail").style.display = "none";
+    document.getElementById("hero").style.display = "block";
+    document.getElementById("categories").style.display = "flex";
+    document.getElementById("gallery").style.display = "grid";
+
+    updateGallery();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* =================================
+   CATEGORY FILTER
+================================= */
+
+let category = "All";
+
+function filterCategory(value, button) {
+
+    category = value;
+
+    document.querySelectorAll(".categories button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    updateGallery();
+
+}
+
+
+/* =================================
+   SEARCH
+================================= */
+
+const search = document.getElementById("search");
+
+function updateGallery() {
+
+    const keyword = search.value.toLowerCase();
+
+    let visible = 0;
+
+    document.querySelectorAll(".card").forEach((card, index) => {
+
+        const preset = presetDetails[index];
+
+        const matchSearch =
+            preset.name.toLowerCase().includes(keyword) ||
+            preset.category.toLowerCase().includes(keyword) ||
+            preset.description.toLowerCase().includes(keyword);
+
+        const matchCategory =
+            category === "All" ||
+            preset.category === category;
+
+        const show = matchSearch && matchCategory;
+
+        card.style.display = show ? "" : "none";
+
+        if (show) visible++;
+
+    });
+
+    document.getElementById("empty").style.display =
+        visible === 0 ? "block" : "none";
+
+}
+
+search.addEventListener("input", updateGallery);
+
+</script>
+
+</body>
+</html>
